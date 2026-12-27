@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+
+# Dataset
+dataset/
+
+# Database
+agriscan.db
+
+# Uploaded Images
+uploads/*
+
+# Environment Variables
+.env
+
+# VS Code
+.vscode/
