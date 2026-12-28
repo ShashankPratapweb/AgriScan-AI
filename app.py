@@ -40,7 +40,17 @@ create_table()
 
 MODEL_PATH = "model/plant_disease_model.keras"
 
-model = tf.keras.models.load_model(MODEL_PATH)
+model = None
+
+def get_model():
+    global model
+
+    if model is None:
+        print("Loading AI Model...")
+        model = tf.keras.models.load_model(MODEL_PATH)
+        print("AI Model Loaded Successfully!")
+
+    return model
 
 
 # ==========================================
@@ -350,7 +360,7 @@ def predict_saved(filename):
         image_array = tf.keras.utils.img_to_array(image)
         image_array = np.expand_dims(image_array, axis=0)
 
-        predictions = model.predict(image_array, verbose=0)
+        predictions = get_model().predict(image_array, verbose=0)
 
         predicted_index = int(np.argmax(predictions[0]))
         disease_name = CLASS_NAMES[predicted_index]
@@ -402,12 +412,14 @@ def predict_saved(filename):
             causes=disease_info["causes"],
             management=disease_info["management"],
             confidence=round(confidence, 2),
-            image_url="/uploads/" + filename
+            image_url="/uploads/" + unique_filename 
         )
 
     except Exception as error:
+        import traceback
         print("Saved Prediction Error:", error)
-        return "Image analysis failed. Please try again.", 500
+        traceback.print_exc()
+        return "Image analysis failed. Please check the terminal.", 500
 
     
 # ==========================================
@@ -621,7 +633,7 @@ def predict():
         image_array = np.expand_dims(image_array, axis=0)
 
         # AI prediction
-        predictions = model.predict(image_array, verbose=0)
+        predictions = get_model().predict(image_array, verbose=0)
 
         predicted_index = int(np.argmax(predictions[0]))
 
