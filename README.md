@@ -22,6 +22,23 @@ The system uses a trained deep learning model to analyze plant images and displa
 - Potato
 - Tomato
 
+## 📸 Project Screenshots
+
+### Dashboard
+![AgriScan AI Dashboard](screenshots/dashboard.webp)
+
+### Disease Detection Result
+![Disease Detection](screenshots/detection-result.webp)
+
+### Prediction History
+![Prediction History](screenshots/prediction-history.webp)
+
+### Sign In
+![Sign In](screenshots/signin.webp)
+
+### Sign Up
+![Sign Up](screenshots/signup.webp)
+
 ## 🛠️ Technologies Used
 
 **Frontend**
